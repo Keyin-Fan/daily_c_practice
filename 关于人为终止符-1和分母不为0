@@ -1,0 +1,24 @@
+#include<stdio.h>
+int main()
+{
+	int x;
+	int sum = 0;
+	int number[100];
+	int cnt = 0;
+	scanf_s("%d", &x);
+	while (x != -1) {    //看不懂这一步：人为终止符，因为事先不知道要输入的数组有几个元素，-1就是告诉它我输入完了。
+		number[cnt] = x;
+		sum += x;
+		cnt++;
+		scanf("%d", &x);
+	}
+	if (cnt > 0) {		//看不懂这一步:让cnt不为0，即当x第一次就输入-1时，cnt=0,不能运算，所以要让cnt>0
+		double avg = (1.0) * sum / cnt;
+		for (int i = 0;i < cnt;i++) {
+			if (number[i] > avg) {
+				printf("%d", number[i]);
+			}
+		}
+	}
+	return 0;
+}
